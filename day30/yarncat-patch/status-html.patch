@@ -1,0 +1,46 @@
+diff --git a/src/status.html b/src/status.html
+index 9273356..b2bd0a6 100644
+--- a/src/status.html
++++ b/src/status.html
+@@ -221,6 +221,7 @@
+         <div><dt>毛色</dt><dd id="fact-coat">–</dd></div>
+         <div><dt>配件</dt><dd id="fact-wear">–</dd></div>
+         <div><dt>螢幕</dt><dd id="fact-screen">–</dd></div>
++        <div><dt>這週摸了</dt><dd id="fact-week">–</dd></div>
+       </dl>
+     </section>
+ 
+@@ -596,6 +597,11 @@ function renderSettings() {
+ function loadSettings() {
+   call('get_settings').then(s => { if (s) { settings = s; renderSettings(); } }).catch(() => {});
+ }
++function loadWeek() {                                  // 這週摸了幾次：main.rs 的 diary_summary（最近 7 天的加總）
++  call('diary_summary', { days: 7 })
++    .then(t => { $('fact-week').textContent = `${(t && t.pets) || 0} 次`; })
++    .catch(() => { $('fact-week').textContent = '–'; });
++}
+ 
+ if (TAURI) {
+   const on = (name, fn) => TAURI.event.listen(name, ({ payload }) => fn(payload));
+@@ -605,7 +611,7 @@ if (TAURI) {
+     on('wear-cards', list => { wears = list || []; renderWears(); }),
+     on('settings', s => { settings = s; renderSettings(); loadScreens(); }),
+     on('link-status', s => { link = s; renderLink(); }),
+-    on('status-shown', () => { showTab('status'); loadSettings(); loadScreens(); loadLink(); }),   // 每次打開都從「狀態」開始
++    on('status-shown', () => { showTab('status'); loadSettings(); loadScreens(); loadLink(); loadWeek(); }),   // 每次打開都從「狀態」開始
+   ]).then(() => TAURI.event.emitTo('main', 'status-ready'));   // 請貓的視窗把小圖、現在的狀態送過來
+ } else {
+   coats = [{ id: 'gray', name: '藍灰虎斑' }, { id: 'orange', name: '橘貓' }, { id: 'tuxedo', name: '黑白賓士' }, { id: 'boss', name: '老大' }, { id: 'gym', name: '健身' }];
+@@ -621,10 +627,12 @@ if (TAURI) {
+ loadSettings();
+ loadScreens();
+ loadLink();
++loadWeek();
+ 
+ function fake(cmd, args) {                             // 瀏覽器版的假 Rust
+   switch (cmd) {
+     case 'get_settings': return settings;
++    case 'diary_summary': return { pets: 42, purr_sec: 300 };
+     case 'list_screens': return screens.length ? screens : [
+       { key: 'a', label: '螢幕 1：1920×1080（主螢幕）', chosen: true },
+       { key: 'b', label: '螢幕 2：2560×1440', chosen: false },

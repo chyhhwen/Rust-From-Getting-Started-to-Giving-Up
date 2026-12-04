@@ -1,0 +1,16 @@
+[package]
+name = "day18"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# 題 3 要用的套件：serde 負責「把 struct 轉成資料格式、再轉回來」，serde_json 負責 JSON 這種格式。
+# features = ["derive"] 打開 #[derive(Serialize, Deserialize)] 的功能。
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 練習檔還沒寫完時，serde_json 只有參考解答（examples/）用到，
+# Cargo 會建議把它移到 dev-dependencies。但你寫練習時也會用到它，所以關掉這個提醒。
+[lints.cargo]
+unused_dependencies = "allow"

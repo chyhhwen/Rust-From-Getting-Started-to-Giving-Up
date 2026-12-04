@@ -1,0 +1,17 @@
+# 30 天學會 Rust（以 Yarncat 為教材）
+#
+# 每一天是一個獨立的 Cargo 套件（day01～day30），題目都放在那一天的資料夾裡：
+#   src/bin/q1.rs   你的練習檔（把 todo!() 換成你的程式碼）
+#   examples/q1.rs  參考解答
+#
+# 請先進到某一天的資料夾再執行，例如：
+#   cd day05
+#   cargo run --bin q1        跑你自己寫的練習
+#   cargo run --example q1    跑參考解答
+#
+# 想一次檢查 30 天的程式都能編譯，就在這個資料夾執行：
+#   cargo check --workspace --all-targets
+# （不要在這裡用 cargo build 編全部：每一天都有叫 q1 的執行檔，會互相覆蓋。）
+[workspace]
+resolver = "3"
+members = ["day*", "day29/solution"]

@@ -1,0 +1,87 @@
+diff --git a/src-tauri/src/main.rs b/src-tauri/src/main.rs
+index ea573dc..169cd50 100644
+--- a/src-tauri/src/main.rs
++++ b/src-tauri/src/main.rs
+@@ -693,6 +693,30 @@ async fn diary_add(app: AppHandle, day: String, add: HashMap<String, u64>) -> Re
+     std::fs::rename(&tmp, &path).map_err(|e| e.to_string())
+ }
+ 
++/// 最近 n 天每個欄位的總和。BTreeMap 照日期排好，從最新的一天往回數
++fn summary(days: &BTreeMap<String, BTreeMap<String, u64>>, n: usize) -> BTreeMap<String, u64> {
++    let mut total = BTreeMap::new();
++    for fields in days.values().rev().take(n) {
++        for (k, v) in fields {
++            let t: &mut u64 = total.entry(k.clone()).or_default();
++            *t = t.saturating_add(*v);
++        }
++    }
++    total
++}
++
++/// 最近 days 天每個欄位的總和（給前端顯示「這週摸了幾次」）。
++/// 不拿 DIARY_LOCK：diary_add 寫的時候先寫暫存檔再改名，這裡只會讀到完整的舊檔或新檔
++#[tauri::command]
++async fn diary_summary(app: AppHandle, days: usize) -> Result<BTreeMap<String, u64>, String> {
++    let path = diary_path(&app).ok_or("找不到圖片資料夾")?;
++    let diary: Diary = std::fs::read_to_string(&path)
++        .ok()
++        .and_then(|s| serde_json::from_str(&s).ok())
++        .unwrap_or_default();
++    Ok(summary(&diary.days, days.min(DIARY_DAYS)))
++}
++
+ #[tauri::command]
+ fn set_diary(app: AppHandle, on: bool) {
+     update_settings(&app, |s| s.diary = on);
+@@ -1027,6 +1051,7 @@ fn main() {
+             list_screens,
+             set_screen,
+             diary_add,
++            diary_summary,
+             set_diary,
+             read_dlc,
+             open_picture_folder,
+@@ -1102,3 +1127,43 @@ fn main() {
+         .run(tauri::generate_context!())
+         .expect("毛球貓啟動失敗");
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// 一天的紀錄：[("pets", 3)] → {"pets": 3}
++    fn day(fields: &[(&str, u64)]) -> BTreeMap<String, u64> {
++        fields.iter().map(|(k, v)| (k.to_string(), *v)).collect()
++    }
++
++    #[test]
++    fn summary_of_empty_diary() {
++        assert!(summary(&BTreeMap::new(), 7).is_empty());
++    }
++
++    #[test]
++    fn summary_with_fewer_days_than_asked() {
++        let mut days = BTreeMap::new();
++        days.insert("2026-12-02".to_string(), day(&[("pets", 1)]));
++        let busy = day(&[("pets", 2), ("purr_sec", 30)]);
++        days.insert("2026-12-03".to_string(), busy);
++        days.insert("2026-12-04".to_string(), day(&[("pets", 3)]));
++        let total = summary(&days, 7);
++        assert_eq!(total.get("pets"), Some(&6));
++        assert_eq!(total.get("purr_sec"), Some(&30));
++    }
++
++    #[test]
++    fn summary_counts_only_recent_days() {
++        let mut days = BTreeMap::new();
++        for d in 1..=30 {
++            days.insert(format!("2026-11-{d:02}"), day(&[("pets", 1)]));
++        }
++        for d in 1..=5 {
++            days.insert(format!("2026-12-{d:02}"), day(&[("pets", 10)]));
++        }
++        assert_eq!(summary(&days, 7).get("pets"), Some(&(5 * 10 + 2)));
++        assert_eq!(summary(&days, DIARY_DAYS).get("pets"), Some(&(5 * 10 + 25)));
++    }
++}

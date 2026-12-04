@@ -1,0 +1,19 @@
+[package]
+name = "day29"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# 這一天是一個完整的小專案：src/lib.rs 放純邏輯（可以測試），src/main.rs 放命令列。
+# 函式庫和執行檔都叫 diary，所以 main.rs 裡寫 use diary::...，執行檔也叫 diary。
+[lib]
+name = "diary"
+path = "src/lib.rs"
+
+[[bin]]
+name = "diary"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
