@@ -1,6 +1,6 @@
 # Day 30｜專題（下）：替毛球貓加一個新功能
 
-[← Day 29](../day29/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)
+[← Day 29](../day29/README.md)｜[課程總覽](../README.md)
 
 > 結業專題　·　預計 2 小時（第一次編譯 Yarncat 要多等幾分鐘）
 

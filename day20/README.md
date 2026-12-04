@@ -1,6 +1,6 @@
 # Day 20｜閉包
 
-[← Day 19](../day19/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 21 →](../day21/README.md)
+[← Day 19](../day19/README.md)｜[課程總覽](../README.md)｜[Day 21 →](../day21/README.md)
 
 > 第三週：寫出可靠又好讀的程式　·　預計 1 小時
 

@@ -1,6 +1,6 @@
 # Day 1｜安裝、Cargo 與第一支程式
 
-[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 2 →](../day02/README.md)
+[課程總覽](../README.md)｜[Day 2 →](../day02/README.md)
 
 > 第一週：打地基　·　預計 1 小時
 

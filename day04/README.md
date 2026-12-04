@@ -1,6 +1,6 @@
 # Day 4｜tuple、陣列與型別別名
 
-[← Day 3](../day03/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 5 →](../day05/README.md)
+[← Day 3](../day03/README.md)｜[課程總覽](../README.md)｜[Day 5 →](../day05/README.md)
 
 > 第一週：打地基　·　預計 1 小時
 

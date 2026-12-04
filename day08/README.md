@@ -1,6 +1,6 @@
 # Day 8｜借用與參照
 
-[← Day 7](../day07/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 9 →](../day09/README.md)
+[← Day 7](../day07/README.md)｜[課程總覽](../README.md)｜[Day 9 →](../day09/README.md)
 
 > 第二週：用型別說話　·　預計 1 小時
 

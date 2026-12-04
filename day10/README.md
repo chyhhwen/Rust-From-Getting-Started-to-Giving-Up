@@ -1,6 +1,6 @@
 # Day 10｜struct 與 impl
 
-[← Day 9](../day09/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 11 →](../day11/README.md)
+[← Day 9](../day09/README.md)｜[課程總覽](../README.md)｜[Day 11 →](../day11/README.md)
 
 > 第二週：用型別說話　·　預計 1 小時
 

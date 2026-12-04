@@ -1,6 +1,6 @@
 # Day 9｜字串與 slice
 
-[← Day 8](../day08/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 10 →](../day10/README.md)
+[← Day 8](../day08/README.md)｜[課程總覽](../README.md)｜[Day 10 →](../day10/README.md)
 
 > 第二週：用型別說話　·　預計 1 小時
 

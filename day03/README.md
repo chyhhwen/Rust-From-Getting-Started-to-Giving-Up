@@ -1,6 +1,6 @@
 # Day 3｜數字型別與轉型
 
-[← Day 2](../day02/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 4 →](../day04/README.md)
+[← Day 2](../day02/README.md)｜[課程總覽](../README.md)｜[Day 4 →](../day04/README.md)
 
 > 第一週：打地基　·　預計 1 小時
 

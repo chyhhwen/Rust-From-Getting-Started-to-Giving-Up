@@ -1,6 +1,6 @@
 # Day 7｜所有權（本週核心）
 
-[← Day 6](../day06/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 8 →](../day08/README.md)
+[← Day 6](../day06/README.md)｜[課程總覽](../README.md)｜[Day 8 →](../day08/README.md)
 
 > 第一週：打地基　·　預計 1 小時（今天的觀念最重要，多花點時間也值得）
 

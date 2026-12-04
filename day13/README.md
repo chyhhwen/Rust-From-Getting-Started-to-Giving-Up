@@ -1,6 +1,6 @@
 # Day 13｜模組與可見性
 
-[← Day 12](../day12/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 14 →](../day14/README.md)
+[← Day 12](../day12/README.md)｜[課程總覽](../README.md)｜[Day 14 →](../day14/README.md)
 
 > 第二週：用型別說話　·　預計 1 小時
 

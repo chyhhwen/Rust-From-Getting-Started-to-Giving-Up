@@ -1,6 +1,6 @@
 # Day 22｜智慧指標：Box、Rc、Arc
 
-[← Day 21](../day21/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 23 →](../day23/README.md)
+[← Day 21](../day21/README.md)｜[課程總覽](../README.md)｜[Day 23 →](../day23/README.md)
 
 > 第四週：並行、測試與真實世界　·　預計 1 小時
 

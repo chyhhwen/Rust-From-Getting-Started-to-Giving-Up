@@ -1,6 +1,6 @@
 # Day 11｜enum 與 Option
 
-[← Day 10](../day10/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 12 →](../day12/README.md)
+[← Day 10](../day10/README.md)｜[課程總覽](../README.md)｜[Day 12 →](../day12/README.md)
 
 > 第二週：用型別說話　·　預計 1 小時
 

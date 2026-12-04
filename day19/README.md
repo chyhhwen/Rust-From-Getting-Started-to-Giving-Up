@@ -1,6 +1,6 @@
 # Day 19｜生命週期
 
-[← Day 18](../day18/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 20 →](../day20/README.md)
+[← Day 18](../day18/README.md)｜[課程總覽](../README.md)｜[Day 20 →](../day20/README.md)
 
 > 第三週：寫出可靠又好讀的程式　·　預計 1 小時
 

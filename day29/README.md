@@ -1,6 +1,6 @@
 # Day 29｜專題（上）：貓咪日記命令列工具
 
-[← Day 28](../day28/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 30 →](../day30/README.md)
+[← Day 28](../day28/README.md)｜[課程總覽](../README.md)｜[Day 30 →](../day30/README.md)
 
 > 結業專題　·　預計 1～2 小時
 

@@ -1,6 +1,6 @@
 # Day 26｜測試
 
-[← Day 25](../day25/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 27 →](../day27/README.md)
+[← Day 25](../day25/README.md)｜[課程總覽](../README.md)｜[Day 27 →](../day27/README.md)
 
 > 第四週：並行、測試與真實世界　·　預計 1 小時
 

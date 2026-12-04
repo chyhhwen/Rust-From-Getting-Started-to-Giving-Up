@@ -1,6 +1,6 @@
 # Day 25｜channel 與訊息傳遞
 
-[← Day 24](../day24/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 26 →](../day26/README.md)
+[← Day 24](../day24/README.md)｜[課程總覽](../README.md)｜[Day 26 →](../day26/README.md)
 
 > 第四週：並行、測試與真實世界　·　預計 1 小時
 

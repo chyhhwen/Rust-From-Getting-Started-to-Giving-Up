@@ -1,6 +1,6 @@
 # Day 2｜變數、可變性與常數
 
-[← Day 1](../day01/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 3 →](../day03/README.md)
+[← Day 1](../day01/README.md)｜[課程總覽](../README.md)｜[Day 3 →](../day03/README.md)
 
 > 第一週：打地基　·　預計 1 小時
 

@@ -1,6 +1,6 @@
 # Day 6｜流程控制
 
-[← Day 5](../day05/README.md)｜[課程總覽](<../30 天學會 Rust（以 Yarncat 為教材）.md>)｜[Day 7 →](../day07/README.md)
+[← Day 5](../day05/README.md)｜[課程總覽](../README.md)｜[Day 7 →](../day07/README.md)
 
 > 第一週：打地基　·　預計 1 小時
 
